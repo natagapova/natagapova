@@ -4456,6 +4456,21 @@ body.page-newsroom {
   color: var(--ios-label-secondary);
 }
 
+.newsroom-entry__date {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: rgb(120 120 128 / 12%);
+  font-size: var(--tool-tag-size);
+  font-weight: var(--tool-tag-weight);
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  text-transform: none;
+  color: var(--tool-tag-color);
+  white-space: nowrap;
+}
+
 .newsroom-entry__tag {
   display: inline-flex;
   align-items: center;
