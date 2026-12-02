@@ -1558,14 +1558,29 @@ body.page-designer .navbar-back:hover {
   opacity: 0.62;
 }
 
-.designer-tools-wrap {
+.designer-page-toolbar {
   position: absolute;
   top: clamp(10px, 1.8vh, 18px);
+  right: clamp(16px, 3vw, 32px);
   left: clamp(16px, 3vw, 32px);
   z-index: 6;
   display: flex;
-  flex-direction: column;
+  justify-content: space-between;
   align-items: flex-start;
+  gap: 12px;
+  pointer-events: none;
+}
+
+.designer-page-title {
+  margin: 0;
+  color: var(--ios-label);
+}
+
+.designer-tools-wrap {
+  position: static;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
   gap: 8px;
   pointer-events: none;
 }
@@ -1579,7 +1594,7 @@ body.page-designer .navbar-back:hover {
 .designer-tools {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
+  align-items: flex-end;
   gap: 8px;
 }
 
@@ -1587,6 +1602,7 @@ body.page-designer .navbar-back:hover {
   display: flex;
   flex-wrap: wrap;
   align-items: flex-start;
+  justify-content: flex-end;
   gap: 0;
 }
 
@@ -1872,15 +1888,13 @@ body.page-designer .navbar-back:hover {
   }
 
   .designer-tools-wrap {
-    left: clamp(16px, 4vw, 24px);
-    right: clamp(16px, 4vw, 24px);
-    width: auto;
-    max-width: none;
-    box-sizing: border-box;
+    align-items: flex-end;
+    width: min(45vw, 190px);
   }
 
   .designer-tools {
-    width: 100%;
+    justify-content: flex-end;
+    width: auto;
     max-width: 100%;
     box-sizing: border-box;
   }
@@ -1891,14 +1905,14 @@ body.page-designer .navbar-back:hover {
     overflow: visible;
   }
 
-  .projects-stack--mobile {
+    .projects-stack--mobile {
     position: relative;
     top: auto;
     right: auto;
     bottom: auto;
     left: 0;
     width: 100%;
-    margin-top: clamp(84px, 21vw, 112px);
+    margin-top: clamp(132px, 36vw, 158px);
     padding: 0 clamp(16px, 4vw, 24px) 12px;
     box-sizing: border-box;
   }
@@ -4415,7 +4429,7 @@ body.page-newsroom {
 .newsroom-masthead {
   padding: clamp(20px, 4vw, 32px) 0 clamp(20px, 4vw, 28px);
   border-bottom: 1px solid var(--color-divider);
-  text-align: center;
+  text-align: left;
 }
 
 .newsroom-masthead__title {
@@ -4549,4 +4563,16 @@ body.page-newsroom {
     height: auto;
     max-height: 260px;
   }
+}
+
+.page-display-heading,
+.page-intro-section .intro-section__title.page-display-heading,
+.newsroom-masthead__title.page-display-heading,
+.person-tagline.page-display-heading {
+  font-family: var(--font-name);
+  font-size: clamp(34px, 7vw, 54px);
+  font-weight: normal;
+  letter-spacing: normal;
+  line-height: 1.1;
+  font-synthesis: none;
 }
