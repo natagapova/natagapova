@@ -178,6 +178,23 @@ select {
   margin-right: 0.35em;
 }
 
+.top-navbar--hero .navbar-center {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  white-space: nowrap;
+}
+
+.top-navbar--hero .navbar-open-to-work {
+  color: var(--ios-label-secondary);
+  font-size: 0.78em;
+}
+
+.top-navbar--hero .navbar-open-to-work::before {
+  content: "·";
+  margin: 0 0.45em;
+}
+
 .navbar-title-dot {
   margin: 0 0.35em;
   color: var(--ios-label-secondary);
