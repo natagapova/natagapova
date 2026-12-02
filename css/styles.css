@@ -174,25 +174,8 @@ select {
   color: var(--ios-label);
 }
 
-#nav-brand {
-  margin-right: 0.35em;
-}
-
-.top-navbar--hero .navbar-center {
-  display: flex;
-  align-items: baseline;
-  justify-content: center;
-  white-space: nowrap;
-}
-
-.top-navbar--hero .navbar-open-to-work {
-  color: var(--ios-label-secondary);
-  font-size: 0.78em;
-}
-
-.top-navbar--hero .navbar-open-to-work::before {
-  content: "·";
-  margin: 0 0.45em;
+.top-navbar--hero .navbar-role-label {
+  color: #2f9e44;
 }
 
 .navbar-title-dot {
@@ -3675,6 +3658,11 @@ body.page-designer .project-overlay__title {
   .navbar-title-dot,
   .navbar-role-label {
     display: none;
+  }
+
+  .top-navbar--hero .navbar-title-dot,
+  .top-navbar--hero .navbar-role-label {
+    display: inline;
   }
 }
 
