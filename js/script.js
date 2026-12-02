@@ -88,7 +88,6 @@ const translations = {
     mlActionGithub: "GitHub",
     mlActionArticle: "статья",
     mlCardMore: "подробнее",
-    mlStatusInProgress: "в разработке",
     mlCaseTask: "задача",
     mlCaseData: "данные",
     mlCaseApproach: "архитектура / подход",
@@ -492,7 +491,6 @@ const translations = {
     mlActionGithub: "GitHub",
     mlActionArticle: "paper",
     mlCardMore: "more",
-    mlStatusInProgress: "in progress",
     mlCaseTask: "task",
     mlCaseData: "data",
     mlCaseApproach: "architecture / approach",
@@ -1153,7 +1151,6 @@ const mlProjects = [
       engineeringKey: "MlTendEngineering",
     },
     toolKeys: ["mlToolJs", "mlToolTransformersJs", "mlToolChromeExt"],
-    inDevelopment: true,
   },
   {
     id: "personal-knowledge-system",
@@ -1169,7 +1166,6 @@ const mlProjects = [
       engineeringKey: "MlPksEngineering",
     },
     toolKeys: ["mlToolPython", "mlToolRag", "mlToolChroma", "mlToolOllama"],
-    inDevelopment: true,
   },
 ];
 
@@ -2261,7 +2257,6 @@ function renderFrontendProjects() {
         <div class="frontend-card__body">
           <div class="frontend-card__heading">
             <h2 class="frontend-card__title">${escapeHtml(title)}</h2>
-            ${renderInProgressStatus(project, t)}
           </div>
           ${tools}
           ${description ? `<p class="frontend-card__desc">${escapeHtml(description)}</p>` : ""}
@@ -2314,11 +2309,6 @@ function getMlProjectToolKeys() {
     }
   }
   return keys;
-}
-
-function renderInProgressStatus(project, t) {
-  if (!project.inDevelopment) return "";
-  return `<span class="ml-card__status">${escapeHtml(t.mlStatusInProgress ?? "")}</span>`;
 }
 
 function renderMlCardTools(toolKeys, t) {
@@ -2427,11 +2417,9 @@ function renderMlProjects() {
     .map((project) => {
       const title = t[project.titleKey] ?? "";
       const tools = renderMlCardTools(project.toolKeys, t);
-      const status = renderInProgressStatus(project, t);
-
       return `
         <article
-          class="ml-card${project.inDevelopment ? " ml-card--in-progress" : ""}"
+          class="ml-card"
           role="listitem"
           aria-label="${escapeHtml(title)}"
         >
@@ -2439,7 +2427,6 @@ function renderMlProjects() {
           <div class="ml-card__body">
             <div class="ml-card__heading">
               <h2 class="ml-card__title">${escapeHtml(title)}</h2>
-              ${status}
             </div>
             ${tools}
             ${renderMlDescription(project, t)}
@@ -2812,13 +2799,12 @@ function arrangeOverlayLayout(mode) {
   if (!scroll) return;
 
   const heading = scroll.querySelector(".project-overlay__heading");
-  const tools = document.getElementById("project-overlay-tools");
   const actions = document.getElementById("project-overlay-actions");
   const desc = document.getElementById("project-overlay-desc");
   const process = document.getElementById("project-overlay-process");
   const gallery = document.getElementById("project-overlay-gallery");
 
-  const nodes = [heading, tools, actions, desc, process, gallery];
+  const nodes = [heading, actions, desc, process, gallery];
 
   nodes.forEach((node) => {
     if (node) scroll.appendChild(node);
@@ -2828,7 +2814,6 @@ function arrangeOverlayLayout(mode) {
 function renderMlOverlayContent(projectId) {
   const project = mlProjects.find((item) => item.id === projectId);
   const titleEl = document.getElementById("project-overlay-title");
-  const statusEl = document.getElementById("project-overlay-status");
   const toolsEl = document.getElementById("project-overlay-tools");
   const actionsEl = document.getElementById("project-overlay-actions");
   const descEl = document.getElementById("project-overlay-desc");
@@ -2842,14 +2827,6 @@ function renderMlOverlayContent(projectId) {
 
   titleEl.textContent = title;
   populateProjectOverlayActions(actionsEl, renderMlOverlayLinks(project, t));
-  if (statusEl) {
-    if (project.inDevelopment) {
-      statusEl.textContent = t.mlStatusInProgress ?? "";
-      statusEl.hidden = false;
-    } else {
-      statusEl.hidden = true;
-    }
-  }
   if (toolsEl) {
     const toolsHtml = renderMlOverlayTools(project, t);
     toolsEl.innerHTML = toolsHtml;
@@ -2991,7 +2968,6 @@ function renderProjectOverlayContent(projectId) {
 
   const project = designerProjects.find((item) => item.id === projectId);
   const titleEl = document.getElementById("project-overlay-title");
-  const statusEl = document.getElementById("project-overlay-status");
   const toolsEl = document.getElementById("project-overlay-tools");
   const actionsEl = document.getElementById("project-overlay-actions");
   const descEl = document.getElementById("project-overlay-desc");
@@ -3005,14 +2981,6 @@ function renderProjectOverlayContent(projectId) {
 
   titleEl.textContent = title;
   populateProjectOverlayActions(actionsEl, renderDesignerOverlayLinks(project, t));
-  if (statusEl) {
-    if (project.inDevelopment) {
-      statusEl.textContent = t.mlStatusInProgress ?? "";
-      statusEl.hidden = false;
-    } else {
-      statusEl.hidden = true;
-    }
-  }
   if (toolsEl) {
     const toolsHtml = renderDesignerOverlayTools(project.toolKeys, t);
     toolsEl.innerHTML = toolsHtml;

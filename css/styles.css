@@ -1603,7 +1603,7 @@ body.page-designer .navbar-back:hover {
   flex-wrap: wrap;
   align-items: flex-start;
   justify-content: flex-end;
-  gap: 0;
+  gap: 6px;
 }
 
 .role-page {
@@ -1819,8 +1819,9 @@ body.page-designer .navbar-back:hover {
 .project-overlay__tools {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.2em 0;
-  margin: 14px 0 0;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
 }
 
 .project-panel__caption-link {
@@ -2627,7 +2628,7 @@ body.page-designer .project-overlay__title {
 .page-intro-section .page-intro-skills {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.2em 0;
+  gap: 6px;
   margin: 14px 0 0;
   padding: 0;
   list-style: none;
@@ -3935,7 +3936,7 @@ body.page-frontend .subpage-main.frontend-page {
 .frontend-skills {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.2em 0;
+  gap: 6px;
   margin: 0 0 24px;
   padding: 0;
   list-style: none;
@@ -3945,25 +3946,18 @@ body.page-frontend .subpage-main.frontend-page {
 .frontend-card__tool,
 .ml-page__skill,
 .ml-card__tool {
-  padding: 0;
-  border-radius: 0;
-  background: none;
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: rgb(120 120 128 / 12%);
   font-size: var(--tool-tag-size);
   font-weight: var(--tool-tag-weight);
-  font-style: italic;
-  letter-spacing: -0.01em;
-  line-height: 1.25;
-  color: var(--tool-tag-color);
-  white-space: normal;
-}
-
-.frontend-page__skill:not(:last-child)::after,
-.frontend-card__tool:not(:last-child)::after,
-.ml-page__skill:not(:last-child)::after,
-.ml-card__tool:not(:last-child)::after {
-  content: "·";
-  margin: 0 0.35em;
   font-style: normal;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  color: var(--tool-tag-color);
+  white-space: nowrap;
 }
 
 .frontend-grid {
@@ -4064,7 +4058,7 @@ body.page-frontend .subpage-main.frontend-page {
 .frontend-card__tools {
   display: flex;
   flex-wrap: wrap;
-  gap: 0;
+  gap: 6px;
 }
 
 .frontend-card__desc {
@@ -4102,7 +4096,7 @@ body.page-frontend .subpage-main.frontend-page {
 
   .frontend-skills {
     margin-bottom: 18px;
-    gap: 0.2em 0;
+    gap: 6px;
     max-width: 100%;
   }
 
@@ -4196,7 +4190,7 @@ body.page-ml .subpage-main.ml-page {
 .ml-skills {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.2em 0;
+  gap: 6px;
   margin: 0 0 24px;
   padding: 0;
   list-style: none;
@@ -4205,7 +4199,7 @@ body.page-ml .subpage-main.ml-page {
 .ml-card__tools {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.2em 0;
+  gap: 6px;
   margin-top: 2px;
 }
 
@@ -4280,19 +4274,6 @@ body.page-ml .subpage-main.ml-page {
   gap: 8px;
 }
 
-.ml-card__status {
-  padding: 3px 9px;
-  border-radius: 999px;
-  background: rgb(120 120 128 / 12%);
-  font-size: var(--tool-tag-size-compact);
-  font-weight: var(--tool-tag-weight);
-  font-style: italic;
-  letter-spacing: -0.01em;
-  line-height: 1.25;
-  color: var(--tool-tag-color);
-  white-space: nowrap;
-}
-
 .ml-card__desc {
   margin: 0;
   color: var(--color-text-muted);
@@ -4334,7 +4315,7 @@ body.page-ml .subpage-main.ml-page {
 
   .ml-skills {
     margin-bottom: 18px;
-    gap: 0.2em 0;
+    gap: 6px;
     max-width: 100%;
   }
 
@@ -4353,9 +4334,6 @@ body.page-ml .subpage-main.ml-page {
     color: var(--ios-label-secondary);
   }
 
-  .ml-card__status {
-    font-size: var(--tool-tag-size-compact);
-  }
 }
 
 /* =========================================================
