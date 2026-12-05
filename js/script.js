@@ -280,19 +280,6 @@ const translations = {
         },
       ],
     },
-    expClearmindGroup: {
-      company: "фриланс",
-      url: "",
-      duration: "3 года 11 мес",
-      roles: [
-        {
-          title: "machine learning engineer",
-          period: "дек 2022 - н.в.",
-          description:
-            "фронтенд- и ML-разработка для независимых клиентов, иногда дизайн афиш и сайтов.",
-        },
-      ],
-    },
     expAzimovGroup: {
       company: "Asimov Lab (startup)",
       url: "https://asimovlab.ru",
@@ -679,19 +666,6 @@ const translations = {
           type: "internship",
           period: "jun - aug 2025",
           description: "built the studio site and client-facing interfaces in a small engineering team.",
-        },
-      ],
-    },
-    expClearmindGroup: {
-      company: "freelance",
-      url: "",
-      duration: "3 yrs 11 mos",
-      roles: [
-        {
-          title: "machine learning engineer",
-          period: "dec 2022 - present",
-          description:
-            "front-end and ML engineering for independent clients, alongside poster and web design.",
         },
       ],
     },
@@ -1346,7 +1320,6 @@ const innerHtmlKeys = new Set(["eduInnopolis", "MlResumeScreeningDesc"]);
 const aboutEntryKeyToId = {
   expCroissanGroup: "exp-croissan",
   expAzimovGroup: "exp-azimov",
-  expClearmindGroup: "exp-clearmind",
   volTrenirovochnayaGroup: "vol-trenirovochnaya",
   volInnostreetdanceGroup: "vol-innostreetdance",
 };
