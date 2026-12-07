@@ -2938,7 +2938,9 @@ body.page-designer .project-overlay__title {
   opacity: 1;
 }
 
+.lang-map__row--uk,
 .lang-map__row--fr,
+.lang-map__row--tt,
 .lang-map__row--ko {
   opacity: 0.88;
 }
