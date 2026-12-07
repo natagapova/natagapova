@@ -331,7 +331,6 @@ const translations = {
     },
     footerSocialLabel: "соцсети",
     footerSocialTelegram: "Telegram",
-    footerSocialLinkedin: "LinkedIn",
     footerSocialGithub: "GitHub",
     footerSocialEmail: "Почта",
     footerSocialScholar: "Google Scholar",
@@ -722,7 +721,6 @@ const translations = {
     },
     footerSocialLabel: "social links",
     footerSocialTelegram: "Telegram",
-    footerSocialLinkedin: "LinkedIn",
     footerSocialGithub: "GitHub",
     footerSocialEmail: "Email",
     footerSocialScholar: "Google Scholar",
@@ -1570,13 +1568,6 @@ const SOCIAL_LINKS = [
     contact: true,
   },
   {
-    id: "linkedin",
-    href: "https://www.linkedin.com/in/natalia-agapova-265797406/",
-    labelKey: "footerSocialLinkedin",
-    external: true,
-    contact: true,
-  },
-  {
     id: "telegram",
     href: "https://t.me/nhefy",
     labelKey: "footerSocialTelegram",
@@ -1645,8 +1636,6 @@ function getSocialIconMarkup(id, iconClass = "footer-social__icon") {
   switch (id) {
     case "telegram":
       return `<svg class="${iconClass}" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.95 4.64a1.2 1.2 0 0 0-1.24-.17L3.5 11.28a1 1 0 0 0 .08 1.86l4.2 1.5 1.58 4.86a1 1 0 0 0 1.62.37l2.2-2.16 4.08 3.02a1.2 1.2 0 0 0 1.9-.74l2.9-14.35ZM9.6 13.9l7.45-4.64-5.8 5.36-.34 3.2-1.31-3.92Z"/></svg>`;
-    case "linkedin":
-      return `<svg class="${iconClass}" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.5 8.8h3.1v10.7H6.5V8.8Zm1.55-5a1.8 1.8 0 1 1 0 3.6 1.8 1.8 0 0 1 0-3.6ZM10.2 8.8h2.97v1.46h.04c.41-.78 1.42-1.6 2.92-1.6 3.12 0 3.7 2.05 3.7 4.72v6.1h-3.1v-5.41c0-1.29-.02-2.95-1.8-2.95-1.8 0-2.08 1.4-2.08 2.86v5.5H10.2V8.8Z"/></svg>`;
     case "github":
       return `<svg class="${iconClass}" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.2a9.8 9.8 0 0 0-3.1 19.1c.5.1.7-.2.7-.5v-1.8c-2.8.6-3.4-1.2-3.4-1.2-.5-1.1-1.1-1.4-1.1-1.4-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.7.3-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5a3.9 3.9 0 0 1 1-2.7 3.6 3.6 0 0 1 .1-2.7s.8-.3 2.7 1a9.2 9.2 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .6 1.4.2 2.5.1 2.7a3.9 3.9 0 0 1 1 2.7c0 3.9-2.4 4.7-4.6 5 .4.3.7 1 .7 2v3c0 .3.2.6.7.5A9.8 9.8 0 0 0 12 2.2Z"/></svg>`;
     case "email":
