@@ -256,7 +256,6 @@ const translations = {
     certificatesBlockTitle: "сертификаты",
     fairnessPeriod: "май 2026",
     quantumPeriod: "сен 2025",
-    cs50Period: "дек 2026",
     efsetPeriod: "окт 2026",
     expCroissanGroup: {
       company: "Croissan Studio",
@@ -654,7 +653,6 @@ const translations = {
     certificatesBlockTitle: "certificates",
     fairnessPeriod: "may 2026",
     quantumPeriod: "sep 2025",
-    cs50Period: "dec 2026",
     efsetPeriod: "oct 2026",
     expCroissanGroup: {
       company: "Croissan Studio",
@@ -1361,7 +1359,6 @@ const translationKeyToId = {
   certificatesBlockTitle: "certificates-block-title",
   fairnessPeriod: "fairness-period",
   quantumPeriod: "quantum-period",
-  cs50Period: "cs50-period",
   efsetPeriod: "efset-period",
   eduInnopolis: "edu-innopolis",
   eduDegree: "edu-degree",
