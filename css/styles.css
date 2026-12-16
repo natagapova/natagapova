@@ -2841,7 +2841,8 @@ body.page-designer .project-overlay__title {
 }
 
 .intro-contact {
-  margin: 0;
+  width: fit-content;
+  margin: 0 auto;
   color: var(--ios-label);
   hyphens: none;
   -webkit-hyphens: none;
@@ -2851,20 +2852,32 @@ body.page-designer .project-overlay__title {
 }
 
 .contact-section {
-  padding: 0 var(--home-section-inline);
+  text-align: center;
+  padding-inline: 12px;
   background-color: var(--ios-bg-page);
   color: var(--ios-label);
 }
 
-.contact-panel .intro-social {
-  margin-top: 16px;
+.contact-cloud {
+  width: min(96%, 480px);
+  margin-inline: auto;
+  padding: clamp(40px, 12vw, 66px) min(10vw, 54px);
+  background: url("../images/thought4.png") center / 100% 100% no-repeat;
+}
+
+.contact-title {
+  margin: 0 0 12px;
+  font: 600 1.5rem/1.1 var(--font-ui);
+  letter-spacing: -0.03em;
+  text-transform: lowercase;
 }
 
 .intro-social {
   display: flex;
+  justify-content: center;
   flex-wrap: wrap;
   gap: 8px;
-  margin-top: 12px;
+  margin-top: 16px;
 }
 
 .languages-section {
@@ -3103,8 +3116,15 @@ body.page-designer .project-overlay__title {
   min-width: 0;
 }
 
-.about-block:nth-child(3) {
-  grid-column: 1 / -1;
+.about-section > .editorial-panel {
+  margin-top: 60px;
+}
+
+.about-stack {
+  display: grid;
+  align-content: start;
+  gap: 36px;
+  min-width: 0;
 }
 
 .about-block h3 {
@@ -3275,6 +3295,28 @@ body.page-designer .project-overlay__title {
   margin: 2px 0 0;
   color: #8e8e93;
   font-size: 0.92em;
+}
+
+a.about-entry__role-title {
+  font-weight: 400;
+  text-decoration: none;
+}
+
+.publication {
+  font-weight: 400;
+}
+
+.publication a {
+  display: block;
+  width: fit-content;
+  text-decoration: none;
+}
+
+a.about-entry__role-title:hover,
+a.about-entry__role-title:focus-visible,
+.publication a:hover,
+.publication a:focus-visible {
+  text-decoration: underline;
 }
 
 /* Footer */
@@ -3497,10 +3539,6 @@ body.page-designer .project-overlay__title {
     padding-inline: var(--home-section-inline);
   }
 
-  .contact-section {
-    padding-inline: var(--home-section-inline);
-  }
-
   .intro-trust__logos {
     display: grid;
     grid-template-columns: repeat(12, minmax(0, 1fr));
@@ -3584,8 +3622,8 @@ body.page-designer .project-overlay__title {
     gap: 36px;
   }
 
-  .about-block:nth-child(3) {
-    grid-column: auto;
+  .about-section > .editorial-panel {
+    margin-top: 36px;
   }
 
   .about-block {

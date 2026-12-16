@@ -252,6 +252,12 @@ const translations = {
     experienceBlockTitle: "опыт",
     educationBlockTitle: "образование",
     volunteeringBlockTitle: "волонтёрство",
+    publicationsBlockTitle: "публикации",
+    certificatesBlockTitle: "сертификаты",
+    fairnessPeriod: "май 2026",
+    quantumPeriod: "сен 2025",
+    cs50Period: "дек 2026",
+    efsetPeriod: "окт 2026",
     expCroissanGroup: {
       company: "Croissan Studio",
       url: "https://croissanstudio.ru",
@@ -294,8 +300,8 @@ const translations = {
         },
       ],
     },
-    eduInnopolis:
-      "<strong>Университет Иннополис</strong>, бакалавриат по прикладному искусственному интеллекту (2022\u20132026).",
+    eduInnopolis: "Университет Иннополис",
+    eduDegree: "бакалавриат по прикладному искусственному интеллекту",
     volTrenirovochnayaGroup: {
       company: "trenirovochnaya.kzn",
       url: "",
@@ -351,7 +357,8 @@ const translations = {
     cvVariantDev: "SWE",
     cvVariantMl: "AIML",
     introTrustLabel: "мне доверяют",
-    introContactPrefix: "напишите, если есть идея. разберёмся без\u00A0сложных\u00A0брифов",
+    contactTitle: "есть идея?",
+    introContactPrefix: "пишите, разберёмся без\u00A0сложных\u00A0брифов",
     introSocialLabel: "соцсети",
     trustLogoCroissan: "Croissan Studio",
     trustLogoInnopolis: "Иннополис",
@@ -643,6 +650,12 @@ const translations = {
     experienceBlockTitle: "experience",
     educationBlockTitle: "education",
     volunteeringBlockTitle: "volunteering",
+    publicationsBlockTitle: "publications",
+    certificatesBlockTitle: "certificates",
+    fairnessPeriod: "may 2026",
+    quantumPeriod: "sep 2025",
+    cs50Period: "dec 2026",
+    efsetPeriod: "oct 2026",
     expCroissanGroup: {
       company: "Croissan Studio",
       url: "https://croissanstudio.ru",
@@ -684,8 +697,8 @@ const translations = {
         },
       ],
     },
-    eduInnopolis:
-      "<strong>Innopolis University</strong>, BSc in applied artificial intelligence (2022\u20132026).",
+    eduInnopolis: "Innopolis University",
+    eduDegree: "BSc in applied artificial intelligence",
     volTrenirovochnayaGroup: {
       company: "trenirovochnaya.kzn",
       url: "",
@@ -741,7 +754,8 @@ const translations = {
     cvVariantDev: "SWE",
     cvVariantMl: "AIML",
     introTrustLabel: "trusted by",
-    introContactPrefix: "got an idea? let's talk it through, no\u00A0heavy\u00A0briefs required",
+    contactTitle: "got an idea?",
+    introContactPrefix: "let's talk it through, no\u00A0heavy\u00A0briefs required",
     introSocialLabel: "social links",
     trustLogoCroissan: "Croissan Studio",
     trustLogoInnopolis: "Innopolis",
@@ -1317,7 +1331,7 @@ function layoutMobileVerticalStack(bounds, aspects) {
 
 let projectStackLayoutFrame = 0;
 
-const innerHtmlKeys = new Set(["eduInnopolis", "MlResumeScreeningDesc"]);
+const innerHtmlKeys = new Set(["MlResumeScreeningDesc"]);
 
 const aboutEntryKeyToId = {
   expCroissanGroup: "exp-croissan",
@@ -1343,7 +1357,14 @@ const translationKeyToId = {
   experienceBlockTitle: "experience-block-title",
   educationBlockTitle: "education-block-title",
   volunteeringBlockTitle: "volunteering-block-title",
+  publicationsBlockTitle: "publications-block-title",
+  certificatesBlockTitle: "certificates-block-title",
+  fairnessPeriod: "fairness-period",
+  quantumPeriod: "quantum-period",
+  cs50Period: "cs50-period",
+  efsetPeriod: "efset-period",
   eduInnopolis: "edu-innopolis",
+  eduDegree: "edu-degree",
   myName: "store-name",
   introLead: "intro-lead",
   introCtaDesigner: "intro-cta-designer",
@@ -1354,6 +1375,7 @@ const translationKeyToId = {
   mlIntroTitle: "ml-intro-title",
   mlIntroLead: "ml-intro-lead",
   introTrustLabel: "intro-trust-label",
+  contactTitle: "contact-title",
   introContactPrefix: "intro-contact-prefix",
   languagesBlockTitle: "languages-block-title",
   langRu: "lang-ru-name",
@@ -3816,6 +3838,18 @@ function fitHeroPhoto() {
   syncBlinkPhotoScale(photoWrap);
 }
 
+function syncContactTitle() {
+  const title = document.getElementById("contact-title");
+  const designer = document.getElementById("role-designer");
+  if (!title || !designer) return;
+
+  // The Designer label uses container units relative to the hero grid.
+  const label = getComputedStyle(designer);
+  for (const property of ["fontFamily", "fontSize", "fontWeight", "letterSpacing", "lineHeight", "color"]) {
+    title.style[property] = label[property];
+  }
+}
+
 async function fitHeroHeadline() {
   const heading = document.getElementById("store-name");
   const line = heading?.querySelector(".hero-intro__title-line");
@@ -3839,6 +3873,7 @@ async function fitHeroHeadline() {
     /* ignore */
   }
 
+  syncContactTitle();
   line.style.fontSize = "16px";
   let lo = 16;
   let hi = useHeadlineBoost ? 720 : 600;
