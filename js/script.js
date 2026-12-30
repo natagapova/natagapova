@@ -1390,14 +1390,14 @@ const CV_VARIANTS = [
   {
     id: "ml",
     labelKey: "cvVariantMl",
-    ru: { href: "docs/nat_ml.pdf", filename: "Natalia_Agapova_CV_AIML_RU.pdf" },
-    en: { href: "docs/nat_ml_en.pdf", filename: "Natalia_Agapova_CV_AIML_EN.pdf" },
+    ru: { href: "docs/nat_ml.pdf", filename: "НатальяАгапова_AIML_CV.pdf" },
+    en: { href: "docs/nat_ml_en.pdf", filename: "NataliaAgapova_AIML_CV.pdf" },
   },
   {
     id: "dev",
     labelKey: "cvVariantDev",
-    ru: { href: "docs/nat_dev.pdf", filename: "Natalia_Agapova_CV_SWE_RU.pdf" },
-    en: { href: "docs/nat_dev_en.pdf", filename: "Natalia_Agapova_CV_SWE_EN.pdf" },
+    ru: { href: "docs/nat_dev.pdf", filename: "НатальяАгапова_SWE_CV.pdf" },
+    en: { href: "docs/nat_dev_en.pdf", filename: "NataliaAgapova_SWE_CV.pdf" },
   },
 ];
 
